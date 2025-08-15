@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思政元宇宙 - 沉浸式数字化思政教育平台</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF', // 主色调：深蓝色（体现思政严肃性与科技感）
+                        secondary: '#3B82F6', // 辅助色：亮蓝色
+                        accent: '#F97316', // 强调色：橙色（突出交互元素）
+                        dark: '#1E293B', // 深色：用于文字
+                        light: '#F8FAFC' // 浅色：用于背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.1), 0 8px 10px -6px rgba(30, 64, 175, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 ease-in-out">
+        <nav class="bg-white/90 backdrop-blur-sm shadow-sm py-4 px-4 md:px-8">
+            <div class="container mx-auto flex justify-between items-center">
+                <!-- 品牌Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+                        <<i class="fa fa-university text-xl"></</i>
+                    </div>
+                    <span class="text-xl font-bold text-primary">思政元宇宙</span>
+                </a>
+                
+                <!-- 桌面端导航菜单 -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#background" class="text-dark/80 hover:text-primary transition-colors">项目背景</a>
+                    <a href="#solution" class="text-dark/80 hover:text-primary transition-colors">创新方案</a>
+                    <a href="#functions" class="text-dark/80 hover:text-primary transition-colors">功能模块</a>
+                    <a href="#business" class="text-dark/80 hover:text-primary transition-colors">商业模式</a>
+                    <a href="#team" class="text-dark/80 hover:text-primary transition-colors">团队成员</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-dark text-2xl">
+                    <<i class="fa fa-bars"></</i>
+                </button>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobileMenu" class="md:hidden hidden bg-white shadow-md absolute w-full left-0 top-full py-4 px-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#background" class="text-dark/80 hover:text-primary transition-colors py-2">项目背景</a>
+                    <a href="#solution" class="text-dark/80 hover:text-primary transition-colors py-2">创新方案</a>
+                    <a href="#functions" class="text-dark/80 hover:text-primary transition-colors py-2">功能模块</a>
+                    <a href="#business" class="text-dark/80 hover:text-primary transition-colors py-2">商业模式</a>
+                    <a href="#team" class="text-dark/80 hover:text-primary transition-colors py-2">团队成员</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 md:px-8 bg-gradient-to-b from-primary/5 to-white">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
+            <!-- 文字内容 -->
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-dark text-shadow">
+                    沉浸式数字化<br><span class="text-primary">思政教育新范式</span>
+                </h1>
+                <p class="text-lg text-dark/70 max-w-lg">
+                    融合元宇宙技术与思政教育，打造“沉浸式虚拟校园、AI教学培训、思政资源库、学习评估”四大核心模块，解决高校、教师、学生三方痛点，助力思政教育数字化转型。
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#functions" class="px-8 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-md hover:shadow-lg">
+                        查看核心功能
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border border-primary text-primary rounded-lg font-medium hover:bg-primary/5 transition-colors">
+                        联系我们
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 虚拟校园预览图 -->
+            <div class="md:w-1/2">
+                <div class="rounded-xl overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/800/600?random=1" alt="思政元宇宙虚拟校园预览" class="w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目背景与需求分析 -->
+    <section id="background" class="py-20 px-4 md:px-8">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark">项目背景与需求分析</h2>
+                <p class="text-dark/70 max-w-2xl mx-auto">政策驱动、市场需求、技术支撑三重因素叠加，催生思政元宇宙平台的诞生</p>
+            </div>
+            
+            <!-- 背景需求卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 政策导向 -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                        <<i class="fa fa-file-text-o text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">政策导向</h3>
+                    <p class="text-dark/70">响应国家“推进思政教育数字化”政策要求，落实《关于加强新时代高校思想政治理论课改革创新的若干意见》，推动思政教育与新技术融合。</p>
+                </div>
+                
+                <!-- 用户痛点 -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                        <<i class="fa fa-exclamation-triangle text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">用户痛点</h3>
+                    <ul class="text-dark/70 space-y-2">
+                        <li>- 高校：思政资源分散，缺乏数字化管理工具</li>
+                        <li>- 教师：教学形式单一，缺乏互动性与沉浸感</li>
+                        <li>- 学生：学习兴趣低，理论与实践脱节</li>
+                    </ul>
+                </div>
+                
+                <!-- 市场机遇 -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                        <<i class="fa fa-line-chart text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">市场机遇</h3>
+                    <p class="text-dark/70">高校思政教育数字化市场规模超百亿，元宇宙技术在教育领域渗透率逐年提升，现有平台多聚焦单一功能，缺乏全流程沉浸式解决方案。</p>
+                </div>
+                
+                <!-- 技术支撑 -->
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-4">
+                        <<i class="fa fa-microchip text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">技术支撑</h3>
+                    <p class="text-dark/70">5G、VR/AR、AI大模型、数字孪生等技术成熟度提升，成本逐步降低，为沉浸式思政教育平台提供稳定技术底座。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创新解决方案 -->
+    <section id="solution" class="py-20 px-4 md:px-8 bg-primary/5">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark">创新解决方案</h2>
+                <p class="text-dark/70 max-w-2xl mx-auto">以“全流程沉浸式思政教育”为核心，从定位、创新点到功能模块形成完整闭环</p>
+            </div>
+            
+            <!-- 产品定位 -->
+            <div class="bg-white rounded-xl p-8 md:p-10 shadow-md mb-12">
+                <h3 class="text-2xl font-bold mb-4 text-primary">产品定位</h3>
+                <p class="text-dark/80 text-lg">国内首个“元宇宙+思政教育”全流程解决方案，面向高校提供“资源管理-教学实施-学习评估”一体化服务，打造思政教育数字化转型标杆平台。</p>
+            </div>
+            
+            <!-- 核心创新点 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-4">
+                        <<i class="fa fa-scene text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">场景创新</h3>
+                    <p class="text-dark/70">构建“虚拟思政课堂、红色文化基地、党史体验馆”等沉浸式场景，让学生“身临其境”感受思政内涵。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-4">
+                        <<i class="fa fa-cogs text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">技术融合</h3>
+                    <p class="text-dark/70">融合VR/AR、AI大模型、数字孪生技术，实现“虚拟教师互动、个性化学习推荐、实时学情分析”功能。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-md card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-4">
+                        <<i class="fa fa-exchange text-xl"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">模式创新</h3>
+                    <p class="text-dark/70">采用“高校采购+教师共创+学生参与”模式，形成“资源共建共享、教学双向反馈”的可持续运营机制。</p>
+                </div>
+            </div>
+            
+            <!-- 四大功能模块 -->
+            <div id="functions" class="space-y-12">
+                <h3 class="text-2xl font-bold text-center mb-8">四大核心功能模块</h3>
+                
+                <!-- 功能模块1：沉浸式虚拟校园系统 -->
+                <div class="flex flex-col md:flex-row items-center gap-10 bg-white rounded-xl p-8 md:p-10 shadow-md">
+                    <div class="md:w-1/2">
+                        <img src="https://picsum.photos/800/600?random=2" alt="沉浸式虚拟校园系统" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <h4 class="text-xl font-bold text-primary flex items-center gap-2">
+                            <<i class="fa fa-university"></</i> 沉浸式虚拟校园系统
+                        </h4>
+                        <p class="text-dark/70">
+                            1:1还原高校校园场景，搭建虚拟思政课堂、红色文化展馆、党史学习馆等场景，支持VR设备接入，学生可通过虚拟形象参与课堂互动、小组讨论、红色研学活动。
+                        </p>
+                        <ul class="text-dark/70 space-y-2">
+                            <li>- 虚拟形象自定义：支持学生创建个性化虚拟身份</li>
+                            <li>- 多端适配：支持PC、手机、VR设备跨端访问</li>
+                            <li>- 实时互动：语音聊天、表情动作、课堂举手功能</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 功能模块2：AI思政教学培训平台 -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-10 bg-white rounded-xl p-8 md:p-10 shadow-md">
+                    <div class="md:w-1/2">
+                        <img src="https://picsum.photos/800/600?random=3" alt="AI思政教学培训平台" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <h4 class="text-xl font-bold text-primary flex items-center gap-2">
+                            <<i class="fa fa-robot"></</i> AI思政教学培训平台
+                        </h4>
+                        <p class="text-dark/70">
+                            为教师提供AI辅助教学工具，包括“智能备课系统、虚拟教师助手、教学效果分析”三大功能，帮助教师优化教学流程，提升课堂互动性与针对性。
+                        </p>
+                        <ul class="text-dark/70 space-y-2">
+                            <li>- 智能备课：AI生成教案、课件、案例素材</li>
+                            <li>- 虚拟教师：24小时在线解答学生疑问，辅助课后辅导</li>
+                            <li>- 学情分析：实时统计学生课堂参与度、知识点掌握情况</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 功能模块3：思政资源数字库 -->
+                <div class="flex flex-col md:flex-row items-center gap-10 bg-white rounded-xl p-8 md:p-10 shadow-md">
+                    <div class="md:w-1/2">
+                        <img src="https://picsum.photos/800/600?random=4" alt="思政资源数字库" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <h4 class="text-xl font-bold text-primary flex items-center gap-2">
+                            <<i class="fa fa-database"></</i> 思政资源数字库
+                        </h4>
+                        <p class="text-dark/70">
+                            整合全国优质思政资源，涵盖“党史、理论、案例”等多维度内容，支持智能检索、资源共建共享。
+                        </p>
+                        <ul class="text-dark/70 space-y-2">
+                            <li>- 资源分类：按“党史、理论、实践”标签化管理</li>
+                            <li>- 智能推荐：根据学情自动推送适配资源</li>
+                            <li>- 教师共建：支持教师上传优质教案、课件</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 功能模块4：学习评估系统（补充完整，原代码未写完） -->
+                <div class="flex flex-col md:flex-row items-center gap-10 bg-white rounded-xl p-8 md:p-10 shadow-md">
+                    <div class="md:w-1/2">
+                        <img src="https://picsum.photos/800/600?random=5" alt="学习评估系统" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <h4 class="text-xl font-bold text-primary flex items-center gap-2">
+                            <<i class="fa fa-bar-chart"></</i> 学习评估系统
+                        </h4>
+                        <p class="text-dark/70">
+                            构建“过程性+终结性”双维度评估体系，结合虚拟行为数据与传统考核，生成个性化成长报告。
+                        </p>
+                        <ul class="text-dark/70 space-y-2">
+                            <li>- 行为分析：记录虚拟课堂互动、资源学习时长</li>
+                            <li>- 考核管理：支持在线考试、作业提交与批改</li>
+                            <li>- 成长报告：多维度分析学习成果，提供提升建议</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部交互：补充导航菜单JS逻辑（原代码遗漏） -->
+    <script>
+        // 移动端导航菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => {
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动透明度优化（可选增强）
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar?.classList.add('bg-white', 'shadow-md');
+                navbar?.classList.remove('bg-transparent');
+            } else {
+                navbar?.classList.remove('bg-white', 'shadow-md');
+                navbar?.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
